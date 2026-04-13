@@ -25,6 +25,41 @@
       Learn how to configure a non-root public URL by running `npm run build`.
     -->
     <title>React App</title>
+    <style>
+  /* GLOBAL ACCESSIBILITY OVERRIDE */
+  
+  /* 1. Force the Yellow Button */
+  .btn-accessible-active {
+    background-color: #ffc107 !important;
+    color: #000000 !important;
+    border: 2px solid #000000 !important;
+    box-shadow: 0 0 15px rgba(255, 193, 7, 0.8) !important;
+  }
+
+  /* 2. The Font Change (Targeting Body) */
+  body.accessibility-mode, 
+  body.accessibility-mode * {
+    font-family: 'Trebuchet MS', 'Arial Black', sans-serif !important;
+    line-height: 1.8 !important;
+    letter-spacing: 0.05rem !important;
+  }
+
+  /* 3. The Visual "Jump" */
+  body.accessibility-mode h2, 
+  body.accessibility-mode h4,
+  body.accessibility-mode .navbar-brand {
+    font-size: 2.2rem !important;
+    font-weight: 900 !important;
+  }
+
+  body.accessibility-mode p, 
+  body.accessibility-mode td, 
+  body.accessibility-mode span, 
+  body.accessibility-mode .nav-link {
+    font-size: 1.25rem !important;
+    font-weight: 600 !important;
+  }
+</style>
   </head>
   <body>
     <noscript>You need to enable JavaScript to run this app.</noscript>

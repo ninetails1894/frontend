@@ -1,38 +1,65 @@
-.App {
-  text-align: center;
+/* --- UI Animations & Enhancements --- */
+@keyframes urgent-glow-animation {
+  0% { box-shadow: 0 0 5px rgba(220, 53, 69, 0.4); border-color: rgba(220, 53, 69, 0.5); }
+  50% { box-shadow: 0 0 20px rgba(220, 53, 69, 0.8); border-color: rgba(220, 53, 69, 1); }
+  100% { box-shadow: 0 0 5px rgba(220, 53, 69, 0.4); border-color: rgba(220, 53, 69, 0.5); }
+}
+.urgent-glow { animation: urgent-glow-animation 2s infinite ease-in-out; border-left: 8px solid #dc3545 !important; }
+.card { transition: all 0.2s ease-in-out; }
+.card:hover { transform: translateY(-3px); box-shadow: 0 10px 20px rgba(0,0,0,0.1) !important; }
+
+/* --- Dark Mode Overrides --- */
+[data-bs-theme='dark'] body { background-color: #121212 !important; color: #e0e0e0 !important; }
+[data-bs-theme='dark'] .card { background-color: #1e1e1e !important; color: #ffffff !important; border: 1px solid #333 !important; }
+[data-bs-theme='dark'] .bg-light, [data-bs-theme='dark'] .bg-white { background-color: #252525 !important; color: #fff !important; }
+
+/* --- ULTRA-PRIORITY ACCESSIBILITY MODE --- */
+
+/* 1. Yellow Button Indication */
+.btn-accessible-active {
+  background-color: #ffc107 !important;
+  color: #000000 !important;
+  border: 2px solid #000000 !important;
+  box-shadow: 0 0 15px rgba(255, 193, 7, 0.8) !important;
+  font-weight: 900 !important;
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
+/* 2. The Global Font Overwrite (Targeting body.* to beat Bootstrap specificity) */
+body.accessibility-mode,
+body.accessibility-mode *,
+body.accessibility-mode .navbar-brand,
+body.accessibility-mode .nav-link,
+body.accessibility-mode .btn,
+body.accessibility-mode .card,
+body.accessibility-mode h1,
+body.accessibility-mode h2,
+body.accessibility-mode h3,
+body.accessibility-mode h4,
+body.accessibility-mode h5,
+body.accessibility-mode h6,
+body.accessibility-mode input,
+body.accessibility-mode select,
+body.accessibility-mode textarea,
+body.accessibility-mode table,
+body.accessibility-mode span,
+body.accessibility-mode div {
+  font-family: 'Trebuchet MS', 'Arial Black', sans-serif !important;
+  line-height: 1.8 !important; 
+  letter-spacing: 0.05rem !important;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
+/* 3. Text Scaling for Visual Impairment */
+body.accessibility-mode h2, 
+body.accessibility-mode .card-title {
+    font-size: 2.5rem !important;
+    font-weight: 900 !important;
 }
 
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  font-size: calc(10px + 2vmin);
-  color: white;
-}
-
-.App-link {
-  color: #61dafb;
-}
-
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+body.accessibility-mode p,
+body.accessibility-mode td,
+body.accessibility-mode th,
+body.accessibility-mode span,
+body.accessibility-mode label {
+    font-size: 1.25rem !important;
+    font-weight: 600 !important;
 }
